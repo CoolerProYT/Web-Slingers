@@ -20,7 +20,7 @@ configurations {
 }
 
 dependencies {
-    localRuntime("com.coolerpromc.mctest:mctest-neoforge-26.3:26.3.0.3") { transitive = false }
+    localRuntime("com.coolerpromc.mctest:mctest-neoforge-26.2:26.2.0.2") { transitive = false }
 
     // Optional wrist slot integrations (common sources are compiled here too).
     compileOnly("top.theillusivec4.curios:curios-neoforge:${curios_version}:api")

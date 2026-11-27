@@ -14,7 +14,6 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -125,7 +124,7 @@ public class WebSwingController {
         ClientWebLines.set(player.getId(), anchor, zip);
         ClientWebLines.Line line = ClientWebLines.get(player.getId());
         HumanoidArm arm = line != null && !line.right ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
-        player.swing(arm == player.getMainArm() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND, SwingAnimation.DEFAULT, false);
+        player.swing(arm == player.getMainArm() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
         if (doubleTap) {
             quickReleaseTick = -100;
             Services.NETWORK.sendToServer(new ServerboundSwingPacket(ServerboundSwingPacket.ZIP_START, point));

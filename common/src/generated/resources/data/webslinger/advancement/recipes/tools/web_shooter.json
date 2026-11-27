@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipes": "webslinger:web_shooter"
+        "recipe": "webslinger:web_shooter"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
