@@ -75,7 +75,7 @@ public class WebSwingController {
             zip = false;
             swingWasDown = false;
         } else {
-            boolean screenOpen = minecraft.gui.screen() != null;
+            boolean screenOpen = minecraft.screen != null;
             if (reloadPressed && !screenOpen && !player.getCooldowns().isOnCooldown(shooter)) {
                 Services.NETWORK.sendToServer(new ServerboundSwingPacket(ServerboundSwingPacket.RELOAD, Vec3.ZERO));
             }

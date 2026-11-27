@@ -57,7 +57,7 @@ public class WebLineRenderer {
     private static Vec3 wrist(Minecraft minecraft, AbstractClientPlayer player, boolean right, float partial) {
         if (player == minecraft.player && minecraft.options.getCameraType().isFirstPerson()) {
             float fov = minecraft.options.fov().get().intValue();
-            Vec3 view = minecraft.gameRenderer.mainCamera().getNearPlane(fov).getPointOnPlane(right ? 0.52F : -0.52F, -0.2F).scale(960.0 / fov);
+            Vec3 view = minecraft.gameRenderer.getMainCamera().getNearPlane(fov).getPointOnPlane(right ? 0.52F : -0.52F, -0.2F).scale(960.0 / fov);
             return player.getEyePosition(partial).add(view);
         }
 

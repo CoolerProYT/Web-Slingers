@@ -25,7 +25,7 @@ dependencies {
 //    localRuntime("eu.pb4:trinkets:${trinkets_version}") { transitive = false }
 
     // Dev-only: on the runClient classpath, never in the jar or POM.
-    localRuntime("com.coolerpromc.mctest:mctest-fabric-26.2:26.2.0.2") { transitive = false }
+    localRuntime("com.coolerpromc.mctest:mctest-fabric-26.1.2:26.1.2.2") { transitive = false }
 }
 
 loom {
