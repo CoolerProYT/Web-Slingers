@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "E": "minecraft:spider_eye",
+    "N": "minecraft:iron_nugget",
+    "S": "minecraft:string"
+  },
+  "pattern": [
+    " N ",
+    "SES",
+    " N "
+  ],
+  "result": {
+    "count": 2,
+    "id": "webslinger:web_fluid_cartridge"
+  }
+}

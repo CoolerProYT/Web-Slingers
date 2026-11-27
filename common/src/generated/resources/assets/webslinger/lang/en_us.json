@@ -1,0 +1,21 @@
+{
+  "creativetab.webslinger": "Web Slinger",
+  "item.webslinger.web_fluid_cartridge": "Web Fluid Cartridge",
+  "item.webslinger.web_shooter": "Web Shooter",
+  "key.category.webslinger.web_slinger": "Web Slinger",
+  "key.webslinger.reload": "Reload Web Shooter",
+  "key.webslinger.swing": "Web Swing (hold) / Web Zip (double-tap)",
+  "message.webslinger.empty": "Web Shooter is empty - press [V] to reload",
+  "message.webslinger.full": "Web Shooter is already full",
+  "message.webslinger.no_cartridge": "No Web Fluid Cartridge in your inventory",
+  "subtitles.webslinger.reload": "Web Shooter refills",
+  "subtitles.webslinger.web_empty": "Web Shooter clicks empty",
+  "subtitles.webslinger.web_shoot": "Web shoots",
+  "subtitles.webslinger.web_swing": "Web line whooshes",
+  "tooltip.webslinger.web_fluid": "Web fluid: %s / %s",
+  "tooltip.webslinger.web_fluid_cartridge": "Use to refill your Web Shooter",
+  "tooltip.webslinger.web_shooter.reload": "Use it or press [V] to refill from a Web Fluid Cartridge",
+  "tooltip.webslinger.web_shooter.swing": "Hold [R] to swing",
+  "tooltip.webslinger.web_shooter.wear": "Hold it, or wear it in a Curios / Trinkets wrist slot",
+  "tooltip.webslinger.web_shooter.zip": "Double-tap [R] to zip"
+}

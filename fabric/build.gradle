@@ -1,0 +1,92 @@
+plugins {
+    id 'multiloader-loader'
+    id 'net.fabricmc.fabric-loom'
+    id "me.modmuss50.mod-publish-plugin"
+}
+
+repositories {
+    // Dev-only: MCTest lets the dev client be driven automatically for smoke tests.
+    maven {
+        name = 'CoolerProMC'
+        url = 'https://maven.coolerpromc.com/releases/'
+        content { includeGroup 'com.coolerpromc.mctest' }
+    }
+}
+
+dependencies {
+    minecraft("com.mojang:minecraft:${minecraft_version}")
+    implementation("net.fabricmc:fabric-loader:${fabric_loader_version}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${fabric_version}")
+
+    // Optional wrist slot integration (common sources are compiled here too).
+    compileOnly("eu.pb4:trinkets:${trinkets_version}")
+
+    // In the dev runs only (runClient/runServer); not published as dependencies of the mod.
+//    localRuntime("eu.pb4:trinkets:${trinkets_version}") { transitive = false }
+
+    // Dev-only: on the runClient classpath, never in the jar or POM.
+    localRuntime("com.coolerpromc.mctest:mctest-fabric-26.3:26.3.0.3") { transitive = false }
+}
+
+loom {
+    def aw = project(':common').file("src/main/resources/${mod_id}.classtweaker")
+    if (aw.exists()) {
+        accessWidenerPath.set(aw)
+    }
+    runs {
+        client {
+            client()
+            setConfigName('Fabric Client')
+            ideConfigGenerated(true)
+            runDir('runs/client')
+        }
+        server {
+            server()
+            setConfigName('Fabric Server')
+            ideConfigGenerated(true)
+            runDir('runs/server')
+        }
+    }
+}
+
+// Implement mcgradleconventions loader attribute
+def loaderAttribute = Attribute.of('io.github.mcgradleconventions.loader', String)
+['apiElements', 'runtimeElements', 'sourcesElements', 'javadocElements', 'includeInternal', 'modCompileClasspath'].each { variant ->
+    configurations.named(variant) {
+        attributes {
+            attribute(loaderAttribute, 'fabric')
+        }
+    }
+}
+sourceSets.configureEach {
+    [it.compileClasspathConfigurationName, it.runtimeClasspathConfigurationName].each { variant->
+        configurations.named(variant) {
+            attributes {
+                attribute(loaderAttribute, 'fabric')
+            }
+        }
+    }
+}
+
+publishMods {
+    file.set(jar.archiveFile)
+    changelog = rootProject.file("changelog.md").text
+    type = BETA
+    modLoaders.add("fabric")
+    displayName = mod_id + "-" + project.version + "+" + minecraft_version + "-fabric"
+
+    curseforge {
+        projectId = "1835021"
+        accessToken = findProperty("CF_TOKEN")
+        minecraftVersions.add(minecraft_version)
+        client = true
+        server = true
+    }
+
+    modrinth {
+        projectId = 'rjjn3RZp'
+        environment = CLIENT_AND_SERVER
+        accessToken = findProperty("MODRINTH_TOKEN")
+        minecraftVersions.add(minecraft_version)
+    }
+}

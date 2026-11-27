@@ -1,0 +1,26 @@
+{
+  "web_shoot": {
+    "subtitle": "subtitles.webslinger.web_shoot",
+    "sounds": [
+      "webslinger:web_shoot"
+    ]
+  },
+  "web_swing": {
+    "subtitle": "subtitles.webslinger.web_swing",
+    "sounds": [
+      "webslinger:web_swing"
+    ]
+  },
+  "web_empty": {
+    "subtitle": "subtitles.webslinger.web_empty",
+    "sounds": [
+      "webslinger:web_empty"
+    ]
+  },
+  "reload": {
+    "subtitle": "subtitles.webslinger.reload",
+    "sounds": [
+      "webslinger:reload"
+    ]
+  }
+}

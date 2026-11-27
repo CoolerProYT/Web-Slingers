@@ -1,0 +1,5 @@
+// 26.3	2026-11-21T15:30:19.6467856	Registries for Reloadable (webslinger[0]): [webslinger]
+985fe31c6fc704f47a3f2e73f11878deba64602d data/webslinger/advancement/recipes/tools/web_fluid_cartridge.json
+d1415a058212a975fddba18e76182710bb4527dd data/webslinger/advancement/recipes/tools/web_shooter.json
+fc04e6a503440fd3941b8db03b847a1fe48f89f8 data/webslinger/recipe/web_fluid_cartridge.json
+36a6461a70cfb744a173edcef54e94dd7700c2d9 data/webslinger/recipe/web_shooter.json
